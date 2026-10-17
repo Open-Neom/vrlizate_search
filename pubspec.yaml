@@ -1,0 +1,28 @@
+name: vrlizate_search
+description: Spatial 3D & Metaverse discovery, coordinate/deep-link parsing, proximity ranking, and Wordsphere teleport intent resolution for VRlizate.
+version: 1.0.0
+homepage: https://github.com/Open-Neom/vrlizate_search
+repository: https://github.com/Open-Neom/vrlizate_search
+issue_tracker: https://github.com/Open-Neom/vrlizate_search/issues
+topics:
+  - vr
+  - virtual-reality
+  - metaverse
+  - spatial-search
+  - navigation
+
+environment:
+  sdk: ^3.10.0
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  vector_math: ^2.1.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
