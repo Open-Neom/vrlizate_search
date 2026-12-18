@@ -1,3 +1,6 @@
+import 'package:sint/sint.dart';
+import 'package:vrlizate_commons/vrlizate_commons.dart';
+
 /// Translation and catalog copy constants for `vrlizate_search`.
 abstract final class VrSearchTranslationConstants {
   // Home Mall Zones (`vrlizate_home`)
@@ -246,4 +249,49 @@ abstract final class VrSearchTranslationConstants {
   static const String directAssistantCommandTitlePrefix = 'Comando Neomage';
   static const String directAssistantCommandSubtitle =
       'Instrucción espacial en lenguaje natural para el asistente VR.';
+
+  static const Map<String, String> esTranslations = <String, String>{
+    zoneCentralAtriumTitle: zoneCentralAtriumTitle,
+    directSpatialCoordinateTitlePrefix: directSpatialCoordinateTitlePrefix,
+    directSpatialCoordinateSubtitle: directSpatialCoordinateSubtitle,
+    directEarthCoordinateTitlePrefix: directEarthCoordinateTitlePrefix,
+    directEarthCoordinateSubtitle: directEarthCoordinateSubtitle,
+    directPortalCodeTitlePrefix: directPortalCodeTitlePrefix,
+    directPortalCodeSubtitle: directPortalCodeSubtitle,
+    directSceneNodeTitlePrefix: directSceneNodeTitlePrefix,
+    directSceneNodeSubtitle: directSceneNodeSubtitle,
+    directAssistantCommandTitlePrefix: directAssistantCommandTitlePrefix,
+    directAssistantCommandSubtitle: directAssistantCommandSubtitle,
+  };
+
+  static const Map<String, String> enTranslations = <String, String>{
+    zoneCentralAtriumTitle: 'Central Atrium',
+    directSpatialCoordinateTitlePrefix: '3D Coordinate',
+    directSpatialCoordinateSubtitle:
+        'Direct teleport to spatial position (x, y, z) in meters.',
+    directEarthCoordinateTitlePrefix: 'Earth Coordinate',
+    directEarthCoordinateSubtitle:
+        'Direct planetary flight to latitude and longitude in VRlizate Earth.',
+    directPortalCodeTitlePrefix: 'Portal / Code',
+    directPortalCodeSubtitle:
+        'Deep link or shared room, portal, or avatar code.',
+    directSceneNodeTitlePrefix: 'Scene Node',
+    directSceneNodeSubtitle: '3D anchor or node inside the active scene.',
+    directAssistantCommandTitlePrefix: 'Neomage Command',
+    directAssistantCommandSubtitle:
+        'Natural-language spatial instruction for the VR assistant.',
+  };
+
+  static void registerTranslations() {
+    VrTranslationRegistry.registerModule(
+      moduleId: 'vrlizate_search',
+      es: esTranslations,
+      en: enTranslations,
+    );
+  }
+
+  static String localized(String key) {
+    registerTranslations();
+    return key.tr;
+  }
 }
